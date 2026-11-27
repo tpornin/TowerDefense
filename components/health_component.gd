@@ -16,13 +16,13 @@ func _ready() -> void:
 func heal(amount: int) -> void:
 	if dead: return
 	health = min(max_health,health + amount)
-	print("[ LOGG ] Character regene ", amount, "HP and have ", health, "HP")
+	print("[ LOGG ] ", self, " regene ", amount, " HP and have ", health, " HP")
 
 
 func take_damage(amount: int) -> void:
 	if dead: return
 	health -= amount
-	print("[ LOGG ] Character take ", amount, "HP and have ", health, "HP")
+	print("[ LOGG ] ", self, " take ", amount, " HP and have ", health, " HP")
 	check_death()
 
 
@@ -31,4 +31,4 @@ func check_death() -> void:
 	dead = health <= 0
 	if dead:
 		died.emit()
-		print("[ LOGG ] Character is dead")
+		print("[ LOGG ] ", self, " is dead")

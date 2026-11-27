@@ -1,3 +1,4 @@
+class_name EnemyPath
 extends Path2D
 
 signal arrived(damage_player: int)
