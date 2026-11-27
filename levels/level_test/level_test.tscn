@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://c8am86aysktpa"]
+
+[ext_resource type="PackedScene" uid="uid://c8ttr6f4c42sn" path="res://enemies/enemy.tscn" id="1_kshei"]
+
+[sub_resource type="GDScript" id="GDScript_cu8xp"]
+script/source = "
+
+extends Node2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[sub_resource type="Curve2D" id="Curve2D_eu8vo"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 200, 0, 0, 0, 0, 600, 200)
+}
+point_count = 2
+
+[node name="LevelTest" type="Node2D" unique_id=1705870431]
+script = SubResource("GDScript_cu8xp")
+
+[node name="EnemyPath" type="Path2D" parent="." unique_id=1918256398]
+curve = SubResource("Curve2D_eu8vo")
+
+[node name="Enemy" parent="EnemyPath" unique_id=1549622408 instance=ExtResource("1_kshei")]
+position = Vector2(0, 200)

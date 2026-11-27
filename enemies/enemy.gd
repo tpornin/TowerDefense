@@ -8,6 +8,8 @@ signal arrived(damage_player: int)
 @export var speed: float = 100.0
 @export var damage_player: int = 1
 
+var is_finished: bool = false
+
 @onready var health_component: HealthComponent = $HealthComponent
 
 func _ready() -> void:
@@ -16,17 +18,23 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if is_finished: return
 	progress += speed * delta
 	if is_equal_approx(progress_ratio, 1.0):
 		arrive()
 
-
+# The enemy pass the road
 func arrive() -> void:
+	if is_finished: return
+	is_finished = true
 	arrived.emit(damage_player)
+	print("[ LOGG ] ", self, "arrived at the end of the road")
 	queue_free()
 
-
+# The enemy die
 func _on_health_component_died() -> void:
+	if is_finished: return
+	is_finished = true
 	# eventuellement jouer une animaton
 	died.emit(gold)
 	queue_free()
