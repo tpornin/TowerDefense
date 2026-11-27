@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://c8am86aysktpa"]
+
+[ext_resource type="Script" uid="uid://dxh228g0nk42b" path="res://enemies/enemy.gd" id="1_3wh16"]
+[ext_resource type="Script" uid="uid://cs1077re0gppr" path="res://components/health_component.gd" id="2_4w0vo"]
+[ext_resource type="Texture2D" uid="uid://b8gkkrqawyomq" path="res://icon.svg" id="3_4w0vo"]
+
+[sub_resource type="Curve2D" id="Curve2D_eu8vo"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 200, 0, 0, 0, 0, 600, 200)
+}
+point_count = 2
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_w37l4"]
+
+[node name="Node2D" type="Node2D" unique_id=1705870431]
+
+[node name="EnemyPath" type="Path2D" parent="." unique_id=1918256398]
+curve = SubResource("Curve2D_eu8vo")
+
+[node name="Enemy" type="PathFollow2D" parent="EnemyPath" unique_id=1003938838]
+position = Vector2(0, 200)
+script = ExtResource("1_3wh16")
+
+[node name="HealthComponent" type="Node" parent="EnemyPath/Enemy" unique_id=1414960238]
+script = ExtResource("2_4w0vo")
+metadata/_custom_type_script = "uid://cs1077re0gppr"
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="EnemyPath/Enemy" unique_id=479743920]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyPath/Enemy/CharacterBody2D" unique_id=1292506993]
+shape = SubResource("CapsuleShape2D_w37l4")
+
+[node name="Sprite2D" type="Sprite2D" parent="EnemyPath/Enemy/CharacterBody2D" unique_id=1396921301]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_4w0vo")

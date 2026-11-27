@@ -1,14 +1,13 @@
 class_name HealthComponent
-
 extends Node
+
+signal died
 
 @export var max_health: int = 10
 
 var dead: bool = false
 
 var health: int
-
-signal died
 
 func _ready() -> void:
 	health = max_health
