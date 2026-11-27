@@ -1,0 +1,7 @@
+class_name HurtboxComponent
+extends Area2D
+
+@export var health_component: HealthComponent
+
+func take_damage(amount: int) -> void:
+	health_component.take_damage(amount)

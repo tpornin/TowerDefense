@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://c8ttr6f4c42sn"]
+
+[ext_resource type="Script" uid="uid://dxh228g0nk42b" path="res://enemies/enemy_base.gd" id="1_s7wk4"]
+[ext_resource type="Script" uid="uid://cs1077re0gppr" path="res://components/health_component.gd" id="2_q0ggh"]
+[ext_resource type="Texture2D" uid="uid://b8gkkrqawyomq" path="res://icon.svg" id="3_6ob5v"]
+[ext_resource type="Script" uid="uid://hvjwiesa3frt" path="res://components/hurtbox_component.gd" id="4_fenyl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w37l4"]
+
+[node name="EnemyBase" type="PathFollow2D" unique_id=1549622408]
+script = ExtResource("1_s7wk4")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1314439872]
+script = ExtResource("2_q0ggh")
+metadata/_custom_type_script = "uid://cs1077re0gppr"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=358343259]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_6ob5v")
+
+[node name="HurtboxComponent" type="Area2D" parent="." unique_id=964389112 node_paths=PackedStringArray("health_component")]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_fenyl")
+health_component = NodePath("../HealthComponent")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=1339696122]
+scale = Vector2(1.6, 1.6)
+shape = SubResource("RectangleShape2D_w37l4")

@@ -6,7 +6,7 @@ signal died(gold: int)
 
 @onready var timer: Timer = $Timer
 
-const enemy_scene = preload("res://enemies/enemy.tscn")
+const enemy_scene = preload("res://enemies/enemy_base.tscn")
 
 func _ready() -> void:
 	timer.timeout.connect(_on_timeout)

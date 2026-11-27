@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c8am86aysktpa"]
 
-[ext_resource type="Script" uid="uid://p475g7ig0622" path="res://levels/level_test/level_test.gd" id="1_0ewvk"]
-[ext_resource type="Script" uid="uid://1l1t4jpqiw27" path="res://levels/level_test/enemy_path.gd" id="2_lke4h"]
+[ext_resource type="Script" uid="uid://p475g7ig0622" path="res://levels/level_base.gd" id="1_0ewvk"]
+[ext_resource type="Script" uid="uid://1l1t4jpqiw27" path="res://levels/enemy_path_base.gd" id="2_lke4h"]
 
 [sub_resource type="Curve2D" id="Curve2D_eu8vo"]
 _data = {
