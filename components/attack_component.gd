@@ -1,7 +1,7 @@
 class_name AttackComponent
 extends Node
 
-@export var damage: int = 1
+@export var damage: int = 2
 @export var cooldown: float = 1.0
 
 var _timer: Timer
