@@ -5,17 +5,18 @@ signal game_lose
 @export var start_gold:int = 100
 @export var start_health: int = 20
 
+const MIN_GOLD: int = 0
+const MIN_HEALTH: int = 0
 var game_over: bool = false
-var min_gold: int = 0
-var min_health: int = 0
+
 
 var gold_player: int:
 	set(amount):
-		gold_player = max(min_gold, amount)
+		gold_player = max(MIN_GOLD, amount)
 		hud_in_game.update_gold(gold_player)
 var health_player: int:
 	set(amount):
-		health_player = max(min_health, amount)
+		health_player = max(MIN_HEALTH, amount)
 		hud_in_game.update_health(health_player)
 
 @onready var hud_in_game: HudInGame = $HudInGame

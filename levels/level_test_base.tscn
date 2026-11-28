@@ -18,22 +18,13 @@ script = ExtResource("1_0ewvk")
 curve = SubResource("Curve2D_eu8vo")
 script = ExtResource("2_lke4h")
 
-[node name="Timer" type="Timer" parent="EnemyPath" unique_id=401649165]
-wait_time = 2.0
-autostart = true
-
 [node name="TowerBase" parent="." unique_id=330184869 instance=ExtResource("3_tys0u")]
 position = Vector2(100, 150)
 
 [node name="TowerBase2" parent="." unique_id=1320434855 instance=ExtResource("3_tys0u")]
 position = Vector2(300, 150)
 
-[node name="AttackComponent" parent="TowerBase2" index="0" unique_id=899551236]
-cooldown = 0.5
-
 [node name="TowerBase3" parent="." unique_id=1607155231 instance=ExtResource("3_tys0u")]
 position = Vector2(500, 150)
 
 [node name="HudInGame" parent="." unique_id=1712203185 instance=ExtResource("4_3va7t")]
-
-[editable path="TowerBase2"]

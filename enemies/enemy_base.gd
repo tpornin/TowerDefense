@@ -20,10 +20,6 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if is_finished: return
 	progress += speed * delta
-	if Input.is_action_just_pressed("button_damage"):
-		take_damage(1)
-	if Input.is_action_just_pressed("button_heal"):
-		heal(1)
 	if is_equal_approx(progress_ratio, 1.0):
 		arrive()
 
@@ -42,10 +38,3 @@ func _on_health_component_died() -> void:
 	# eventuellement jouer une animaton
 	died.emit(gold)
 	queue_free()
-
-# Debug
-func take_damage(amount: int) -> void:
-	health_component.take_damage(amount)
-
-func heal(amount: int) -> void:
-	health_component.heal(amount)

@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://hvjwiesa3frt" path="res://components/hurtbox_component.gd" id="4_fenyl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w37l4"]
+size = Vector2(32, 32)
 
 [node name="EnemyBase" type="PathFollow2D" unique_id=1549622408]
 script = ExtResource("1_s7wk4")
@@ -26,5 +27,4 @@ script = ExtResource("4_fenyl")
 health_component = NodePath("../HealthComponent")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=1339696122]
-scale = Vector2(1.6, 1.6)
 shape = SubResource("RectangleShape2D_w37l4")
