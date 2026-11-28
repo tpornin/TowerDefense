@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://6h3wqqucot45"]
+
+[ext_resource type="Script" uid="uid://brkr5w42rs1gr" path="res://towers/tower_base.gd" id="1_crlvv"]
+[ext_resource type="Script" uid="uid://rgt0fuf17fo7" path="res://components/attack_component.gd" id="2_7fffe"]
+[ext_resource type="Texture2D" uid="uid://b8gkkrqawyomq" path="res://icon.svg" id="3_7fffe"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_w37l4"]
+
+[node name="TowerBase" type="Node2D" unique_id=330184869]
+script = ExtResource("1_crlvv")
+
+[node name="AttackComponent" type="Node" parent="." unique_id=899551236]
+script = ExtResource("2_7fffe")
+metadata/_custom_type_script = "uid://rgt0fuf17fo7"
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=766554219]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=689609012]
+scale = Vector2(10, 10)
+shape = SubResource("CircleShape2D_w37l4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=103416403]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_7fffe")

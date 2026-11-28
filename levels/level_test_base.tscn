@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://p475g7ig0622" path="res://levels/level_base.gd" id="1_0ewvk"]
 [ext_resource type="Script" uid="uid://1l1t4jpqiw27" path="res://levels/enemy_path_base.gd" id="2_lke4h"]
+[ext_resource type="PackedScene" uid="uid://6h3wqqucot45" path="res://towers/tower_base.tscn" id="3_tys0u"]
 
 [sub_resource type="Curve2D" id="Curve2D_eu8vo"]
 _data = {
@@ -19,3 +20,17 @@ script = ExtResource("2_lke4h")
 [node name="Timer" type="Timer" parent="EnemyPath" unique_id=401649165]
 wait_time = 2.0
 autostart = true
+
+[node name="TowerBase" parent="." unique_id=330184869 instance=ExtResource("3_tys0u")]
+position = Vector2(100, 150)
+
+[node name="TowerBase2" parent="." unique_id=1320434855 instance=ExtResource("3_tys0u")]
+position = Vector2(300, 150)
+
+[node name="AttackComponent" parent="TowerBase2" index="0" unique_id=899551236]
+cooldown = 0.5
+
+[node name="TowerBase3" parent="." unique_id=1607155231 instance=ExtResource("3_tys0u")]
+position = Vector2(500, 150)
+
+[editable path="TowerBase2"]

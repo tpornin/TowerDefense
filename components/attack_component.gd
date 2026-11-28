@@ -2,17 +2,21 @@ class_name AttackComponent
 extends Node
 
 @export var damage: int = 1
-@export var couldown: float = 1
+@export var cooldown: float = 1.0
 
-var timer: Timer
+var _timer: Timer
 
 func _ready() -> void:
-	timer = Timer.new()
-	add_child(timer)
-	timer.wait_time = couldown
-	timer.one_shot = true
+	_timer = Timer.new()
+	add_child(_timer)
+	_timer.wait_time = cooldown
+	_timer.one_shot = true
+
+func is_ready() -> bool:
+	return _timer.is_stopped()
 
 func attack(target: HurtboxComponent) -> void:
-	if not timer.is_stopped(): return
+	if not target: return
+	if not is_ready(): return
 	target.take_damage(damage)
-	timer.start()
+	_timer.start()
