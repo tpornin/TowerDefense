@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://6h3wqqucot45"]
 
-[ext_resource type="Script" uid="uid://brkr5w42rs1gr" path="res://towers/tower_base.gd" id="1_crlvv"]
+[ext_resource type="Script" uid="uid://brkr5w42rs1gr" path="res://towers/tower.gd" id="1_crlvv"]
 [ext_resource type="Script" uid="uid://rgt0fuf17fo7" path="res://components/attack_component.gd" id="2_7fffe"]
 [ext_resource type="Texture2D" uid="uid://b8gkkrqawyomq" path="res://icon.svg" id="3_7fffe"]
 

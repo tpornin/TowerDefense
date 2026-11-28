@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c8am86aysktpa"]
 
-[ext_resource type="Script" uid="uid://p475g7ig0622" path="res://levels/level_base.gd" id="1_0ewvk"]
-[ext_resource type="Script" uid="uid://1l1t4jpqiw27" path="res://levels/enemy_path_base.gd" id="2_lke4h"]
+[ext_resource type="Script" uid="uid://p475g7ig0622" path="res://levels/level.gd" id="1_0ewvk"]
+[ext_resource type="Script" uid="uid://1l1t4jpqiw27" path="res://levels/enemy_path.gd" id="2_lke4h"]
 [ext_resource type="PackedScene" uid="uid://6h3wqqucot45" path="res://towers/tower_base.tscn" id="3_tys0u"]
 [ext_resource type="PackedScene" uid="uid://4gfmlrurryjr" path="res://interface/hud_in_game.tscn" id="4_3va7t"]
 

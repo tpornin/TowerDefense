@@ -1,3 +1,4 @@
+class_name Tower
 extends Node2D
 
 @onready var attack_component: AttackComponent = $AttackComponent
